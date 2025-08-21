@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam 遊戲評論模板生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for better aesthetics */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #2d3748; /* gray-800 */
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gray-600 */
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* gray-500 */
+        }
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-3xl bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 space-y-6">
+        <!-- Header -->
+        <div class="text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-cyan-400">Steam 評論模板生成器</h1>
+            <p class="text-gray-400 mt-2">選擇您對各個項目的評價</p>
+        </div>
+
+        <!-- Form Inputs -->
+        <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-700">
+                <!-- Left Column -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="exp-gameplay" class="block text-sm font-medium text-gray-300 mb-2">🕹️ 遊玩體驗</label>
+                        <select id="exp-gameplay" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 請選擇 --</option>
+                            <option>完美無可挑剔</option>
+                            <option>很讚</option>
+                            <option>普普</option>
+                            <option>無聊</option>
+                            <option>很農，重複性高</option>
+                            <option>BUG太多，無法正常遊玩</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exp-music" class="block text-sm font-medium text-gray-300 mb-2">🎵 音樂音效</label>
+                        <select id="exp-music" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 請選擇 --</option>
+                            <option>耳朵懷孕</option>
+                            <option>讚讚</option>
+                            <option>好聽</option>
+                            <option>普普</option>
+                            <option>寧願關掉音樂</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="exp-art" class="block text-sm font-medium text-gray-300 mb-2">🎨 美術</label>
+                        <select id="exp-art" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 請選擇 --</option>
+                            <option>畢卡索等級</option>
+                            <option>讚讚</option>
+                            <option>普普</option>
+                            <option>很差</option>
+                            <option>我家的貓都比你會畫</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="exp-difficulty" class="block text-sm font-medium text-gray-300 mb-2">� 難度</label>
+                        <select id="exp-difficulty" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 請選擇 --</option>
+                            <option>黑魂</option>
+                            <option>困難</option>
+                            <option>普通</option>
+                            <option>好上手</option>
+                            <option>太簡單</option>
+                            <option>我阿嬤來都可以</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Right Column -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="exp-story" class="block text-sm font-medium text-gray-300 mb-2">📖 故事劇情</label>
+                        <select id="exp-story" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 請選擇 --</option>
+                            <option>神劇情</option>
+                            <option>讚讚</option>
+                            <option>普普</option>
+                            <option>劇情很亂不知道在講什麼</option>
+                            <option>沒劇情</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exp-length" class="block text-sm font-medium text-gray-300 mb-2">⏳ 遊戲時長</label>
+                        <select id="exp-length" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 請選擇 --</option>
+                            <option>60hr+</option>
+                            <option>20hr+</option>
+                            <option>10hr+</option>
+                            <option>1hr+</option>
+                            <option>一首歌的時間</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exp-rating" class="block text-sm font-medium text-gray-300 mb-2">⭐ 評分</label>
+                        <select id="exp-rating" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
+                            <option value="">-- 不評分 --</option>
+                            <option value="10">10/10</option>
+                            <option value="9">9/10</option>
+                            <option value="8">8/10</option>
+                            <option value="7">7/10</option>
+                            <option value="6">6/10</option>
+                            <option value="5">5/10</option>
+                            <option value="4">4/10</option>
+                            <option value="3">3/10</option>
+                            <option value="2">2/10</option>
+                            <option value="1">1/10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div>
+            <button id="generate-btn" class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-4 rounded-lg text-lg transition duration-300 ease-in-out transform hover:scale-105 shadow-lg mt-6">
+                🚀 生成評論模板
+            </button>
+        </div>
+
+        <!-- Output Area -->
+        <div class="bg-gray-900 p-4 rounded-lg border border-gray-700 fade-in" style="display: none;" id="output-container">
+            <textarea id="review-output" rows="12" class="w-full bg-transparent text-gray-300 p-2 border-0 focus:ring-0 resize-none" readonly></textarea>
+            <button id="copy-btn" class="mt-2 w-full bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                複製到剪貼簿
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 主要邏輯：生成評論 ---
+        document.getElementById('generate-btn').addEventListener('click', () => {
+            // 1. 定義所有評論區塊
+            const reviewSections = [
+                { label: "🕹️ 遊玩體驗", id: 'exp-gameplay' },
+                { label: "🎵 音樂音效", id: 'exp-music' },
+                { label: "🎨 美術", id: 'exp-art' },
+                { label: "🥵 難度", id: 'exp-difficulty' },
+                { label: "📖 故事劇情", id: 'exp-story' },
+                { label: "⏳ 遊戲時長", id: 'exp-length' },
+                { label: "⭐ 評分", id: 'exp-rating' },
+            ];
+
+            const reviewLines = [];
+
+            // 2. 遍歷所有區塊來建立評論
+            reviewSections.forEach(section => {
+                const selectElement = document.getElementById(section.id);
+                const selectedValue = selectElement.value;
+                const selectedText = selectElement.options[selectElement.selectedIndex].text;
+
+                // 加入區塊標題
+                reviewLines.push(`${section.label}：`);
+
+                const options = selectElement.getElementsByTagName('option');
+
+                // 遍歷該區塊的所有選項
+                for (let i = 0; i < options.length; i++) {
+                    const option = options[i];
+                    // 跳過預設的提示選項 (value 為空)
+                    if (option.value === "") continue;
+
+                    // 根據是否被選中來決定要顯示的符號
+                    const prefix = (option.text === selectedText) ? '☑' : '☐';
+                    reviewLines.push(`${prefix} ${option.textContent}`);
+                }
+                // 在每個區塊後加入一個空行，增加可讀性
+                reviewLines.push('');
+            });
+
+            // 3. 顯示結果
+            const outputContainer = document.getElementById('output-container');
+            const reviewOutput = document.getElementById('review-output');
+
+            // 將所有行用換行符連接起來，並移除結尾多餘的空行
+            reviewOutput.value = reviewLines.join('\n').trim();
+
+            // 點擊後一律顯示輸出框
+            outputContainer.style.display = 'block';
+        });
+
+        // --- 複製到剪貼簿功能 ---
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            const reviewOutput = document.getElementById('review-output');
+            reviewOutput.select();
+            reviewOutput.setSelectionRange(0, 99999); // For mobile devices
+
+            try {
+                document.execCommand('copy');
+                const copyBtn = document.getElementById('copy-btn');
+                copyBtn.textContent = '✅ 已複製！';
+                setTimeout(() => {
+                    copyBtn.textContent = '複製到剪貼簿';
+                }, 2000);
+            } catch (err) {
+                console.error('無法複製文字: ', err);
+                // 在此環境中不使用 alert
+            }
+        });
+    </script>
+
+</body>
+</html>
+�
